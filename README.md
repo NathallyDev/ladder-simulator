@@ -4,10 +4,6 @@
 
 **Simulador de CLP em linguagem Ladder, direto no navegador.** Monte degraus com contatos, bobinas, set/reset, temporizadores e contadores, clique em **Executar** e veja a energia percorrer o diagrama enquanto você aciona as entradas.
 
-🔗 **Demo:** https://nathallydev.github.io/ladder-sim/
-
-![Ladder Sim rodando o exemplo do semáforo](assets/screenshot.png)
-
 ## Por que fiz este projeto
 
 Trabalho com automação industrial e programo CLPs em Ladder no dia a dia. Queria uma forma rápida de testar lógica e explicar Ladder para quem está começando, sem instalar software de fabricante. O resultado é um simulador leve, sem dependências e sem etapa de build: é só abrir o `index.html`.
