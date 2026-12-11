@@ -1,0 +1,13 @@
+{
+  "name": "ladder-sim",
+  "version": "1.0.0",
+  "description": "Simulador de CLP em linguagem Ladder no navegador",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "author": "Náthally Lima Arruda",
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}

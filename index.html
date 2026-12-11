@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ladder Sim · Simulador de CLP em Ladder</title>
+  <meta name="claude:search" content="Simulador de CLP em linguagem Ladder que roda no navegador. A pessoa monta degraus com contatos, bobinas, temporizadores e contadores e vê a energia percorrer o diagrama enquanto aciona as entradas. Visual em tons de espresso, cobre e verde-hera, com painel de entradas e saídas.">
+  <meta name="description" content="Monte e teste programas em linguagem Ladder direto no navegador: contatos, bobinas, set/reset, temporizadores e contadores.">
+  <meta name="theme-color" content="#19110C">
+  <meta name="author" content="Náthally Lima Arruda">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" aria-label="Ladder Sim">Ladder<i></i>Sim</a>
+    <div class="status" id="status" aria-live="polite">
+      <span class="led"></span><b id="mode">STOP</b><span id="scaninfo">0 varreduras</span>
+    </div>
+    <div class="actions">
+      <button class="btn run" id="btnRun" title="Executar / parar (F5)">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span>Executar</span>
+      </button>
+      <button class="btn ghost" id="btnReset" title="Zera bits, temporizadores e contadores">Reiniciar CLP</button>
+      <label class="select">
+        <span class="sr">Exemplos</span>
+        <select id="examples"><option value="">Exemplos…</option></select>
+      </label>
+      <button class="btn ghost" id="btnImport">Importar</button>
+      <button class="btn ghost" id="btnExport">Exportar</button>
+      <button class="btn ghost" id="btnNew">Novo</button>
+      <button class="btn icon ghost" id="btnTheme" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm0 1.5v10a5 5 0 0 1 0-10z"/></svg>
+      </button>
+      <input type="file" id="fileInput" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="tools" aria-label="Ferramentas">
+      <h2>Ferramentas</h2>
+      <div class="toolgrid" id="tools" role="toolbar"></div>
+      <p class="tip">Escolha uma ferramenta e clique numa célula. Para um ramo em paralelo, use <b>+ ramo</b> no degrau e a <b>Ligação</b> na linha de baixo.</p>
+      <p class="tip keys">Atalhos: <kbd>1</kbd>–<kbd>0</kbd> elementos, <kbd>L</kbd> ligação, <kbd>E</kbd> apagar, <kbd>Esc</kbd> selecionar, <kbd>Del</kbd> remove, <kbd>F5</kbd> executa.</p>
+    </aside>
+
+    <section class="editor" aria-label="Diagrama Ladder">
+      <div class="progname">
+        <input id="progName" aria-label="Nome do programa" spellcheck="false">
+      </div>
+      <div id="rungs" class="rungs"></div>
+      <button class="addrung" id="btnAddRung">+ Adicionar degrau</button>
+    </section>
+
+    <aside class="side">
+      <section class="panel" id="props" aria-label="Propriedades"></section>
+      <section class="panel io">
+        <div class="io-head">
+          <h2>Entradas</h2>
+          <label class="check"><input type="checkbox" id="momentary"> botões de pulso</label>
+        </div>
+        <div id="inputs" class="iolist"></div>
+        <h2>Saídas</h2>
+        <div id="outputs" class="iolist"></div>
+        <h2>Memórias</h2>
+        <div id="memory" class="bits"></div>
+        <div id="tcWrap">
+          <h2>Temporizadores e contadores</h2>
+          <div id="tc" class="tc"></div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    Feito por <a href="https://nathallydev.github.io/Portfolio/">Náthally Lima Arruda</a> ·
+    <a href="https://github.com/NathallyDev/ladder-sim">código no GitHub</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <dialog class="dlg" id="dlg">
+    <p id="dlgMsg"></p>
+    <div class="dlg-btns"><button class="btn ghost" id="dlgCancel">Cancelar</button><button class="btn run stop" id="dlgOk">Confirmar</button></div>
+  </dialog>
+
+  <script src="js/engine.js"></script>
+  <script src="js/examples.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
